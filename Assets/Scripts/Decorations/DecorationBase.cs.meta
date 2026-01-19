@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: fa350ce26c0689a4385e3861ce9cee37
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - fishPrefab: {fileID: 5276371925367163238, guid: f2227b71bc8c7a447be3af3f7623083a,
+      type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

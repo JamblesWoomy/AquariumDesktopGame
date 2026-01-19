@@ -2,8 +2,13 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
-  tags: []
+  serializedVersion: 3
+  tags:
+  - Collider
+  - FishParent
+  - DragBounds
+  - ContactBounds
+  - CurrencyHolder
   layers:
   - Default
   - TransparentFX
@@ -11,7 +16,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - NoClick
   - 
   - 
   - 
@@ -38,6 +43,17 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: GameElements
+    uniqueID: 995489301
+    locked: 0
+  - name: Fish
+    uniqueID: 69920587
+    locked: 0
+  - name: UI
+    uniqueID: 2016787439
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  m_RenderingLayers:
+  - Default
