@@ -110,6 +110,7 @@ MonoBehaviour:
   pointSource: {fileID: 5077268425212222509, guid: e6b6f2b4b7173d346a5d9707b3cbfd7d, type: 3}
   fishSpeed: 0
   fishName: 
+  timer: 0
   fishType: 0
 --- !u!95 &-3782776485382808684
 Animator:
@@ -235,7 +236,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b36b168ef2f310144ad4bcea72bd0fa8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DragObjectType: Fish
+  hasBounds: 0
+  draggingItem: 0
   originalParent: {fileID: 0}
   dragParent: {fileID: 0}
   colliderBounds: {fileID: 0}
+  gravityScript: {fileID: 0}

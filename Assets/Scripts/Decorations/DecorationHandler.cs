@@ -15,6 +15,7 @@ namespace JM.NPC.Decoration
             decoToSpawn.GetComponent<DraggableItem>().colliderBounds = GameObject.FindWithTag("DragBounds").GetComponent<BoxCollider2D>();
             decoToSpawn.GetComponent<DraggableItem>().hasBounds = true;
             decoToSpawn.GetComponent<DraggableItem>().originalParent = decoParent;
+            decoToSpawn.GetComponent<DraggableItem>().dragParent = null;
             decoBounds.x = decoToSpawn.GetComponent<SpriteRenderer>().bounds.size.x / 2;
             decoBounds.y = decoToSpawn.GetComponent<SpriteRenderer>().bounds.size.y / 2;
             decoToSpawn.GetComponent<BoxCollider2D>().size = decoBounds;

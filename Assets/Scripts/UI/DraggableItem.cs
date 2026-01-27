@@ -16,7 +16,6 @@ public class DraggableItem : MonoBehaviour
 
     private void OnMouseDown()
     {
-        Debug.Log("SHNANSH");
         if (!EventSystem.current.IsPointerOverGameObject())
         {
             canMove = true;
@@ -27,6 +26,8 @@ public class DraggableItem : MonoBehaviour
             {
                 gravityScript.isDragging = true;
             }
+
+            Debug.Log("SHNANSH");
         }
     }
 
@@ -57,9 +58,12 @@ public class DraggableItem : MonoBehaviour
         {
             this.transform.SetParent(originalParent.transform);
         }
-        if (dragParent.transform.parent != null)
+        if (dragParent != null)
         {
-            dragParent.transform.SetParent(null);
+            if (dragParent.transform.parent != null)
+            {
+                dragParent.transform.SetParent(null);
+            }
         }
     }
     private void SetChild()
