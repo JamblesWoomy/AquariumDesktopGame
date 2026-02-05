@@ -107,6 +107,7 @@ MonoBehaviour:
   originalParent: {fileID: 0}
   dragParent: {fileID: 9030075692564031359}
   colliderBounds: {fileID: 0}
+  gravityScript: {fileID: 0}
 --- !u!61 &5992899367922563865
 BoxCollider2D:
   m_ObjectHideFlags: 0
