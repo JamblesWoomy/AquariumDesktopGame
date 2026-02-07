@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      spr_fishbowlsand_0: -7937421590266360965
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

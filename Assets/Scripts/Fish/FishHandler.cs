@@ -8,6 +8,8 @@ namespace JM.NPC.Fish
         public Transform fishHolder;
         public List<GameObject> fishArray;
         bool fishHidden = false;
+        public Material origMaterial;
+        public Material shadowMaterial;
 
         public void SpawnFish(FishBase _fishToSpawn)
         {
@@ -43,14 +45,16 @@ namespace JM.NPC.Fish
                 {
                     if (fishArray[i].GetComponent<BoxCollider2D>().enabled != false)
                     {
-                        fishArray[i].GetComponent<BoxCollider2D>().enabled = false;
+                        fishArray[i].GetComponent<BoxCollider2D>().enabled = false;//fish is unclickable and hidden behind in the background 
                         fishArray[i].GetComponent<SpriteRenderer>().sortingOrder = 0;
+                        fishArray[i].GetComponent<SpriteRenderer>().material = shadowMaterial;
                         fishHidden = true;
                     }
                     else
                     {
-                        fishArray[i].GetComponent<BoxCollider2D>().enabled = true;
+                        fishArray[i].GetComponent<BoxCollider2D>().enabled = true;// fish can be clicked and put in front as usual in the game
                         fishArray[i].GetComponent<SpriteRenderer>().sortingOrder = 4;
+                        fishArray[i].GetComponent<SpriteRenderer>().material = origMaterial;
                         fishHidden = false;
                     }
                 }
