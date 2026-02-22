@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace JM.NPC.Fish
@@ -10,17 +11,32 @@ namespace JM.NPC.Fish
         bool fishHidden = false;
         public Material origMaterial;
         public Material shadowMaterial;
+        public CurrencyHandler currencyHandler;
+        public string message;
+        [SerializeField] public static TooltipManager _instance;
+        private bool TooltipActive = false;
 
         public void SpawnFish(FishBase _fishToSpawn)
         {
-            if (fishHidden == false)
+            if (fishHidden == false && _fishToSpawn.price <= currencyHandler.shellsCurrency)
             {
                 Debug.Log("FishSpawn " + _fishToSpawn);
+                currencyHandler.shellsCurrency -= _fishToSpawn.price;
                 GameObject fishToSpawn = Instantiate(_fishToSpawn.fishPrefab, transform.position, Quaternion.identity, fishHolder);
                 Animator spriteCapsule1 = fishToSpawn.GetComponent<Animator>();
                 spriteCapsule1.runtimeAnimatorController = _fishToSpawn.animation;
                 SetFishInfo(_fishToSpawn, fishToSpawn);
                 fishArray.Add(fishToSpawn);
+            } else {
+                if (_fishToSpawn.price >= currencyHandler.shellsCurrency)
+                {
+                    message = "Not enough Shells!";
+                }
+                if (fishHidden == true)
+                {
+                    message = "Fish cannot be spawned in Hidden Mode.";
+                }
+                TooltipManager._instance.SetAndShowToolTip(message);
             }
         }
 

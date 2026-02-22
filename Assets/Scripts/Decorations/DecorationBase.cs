@@ -15,7 +15,8 @@ namespace JM.NPC.Decoration
         public enum decorationName
         {
             [Header("Medium Decoration")]
-            Chest
+            Chest,
+            Conch
 
             //[Header("Large Decoration")]
 
@@ -27,5 +28,6 @@ namespace JM.NPC.Decoration
         public decorationName name; // Name of the decoration
         public GameObject decorationPrefab; // the object that represents the fish in game
         public Sprite sprite; // holds the sprite of the fish
+        public float price; // the currency needed to spawn the decoration
     }
 }

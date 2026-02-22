@@ -30,5 +30,6 @@ namespace JM.NPC.Fish
         public RuntimeAnimatorController animation; // holds the sprite of the fish
         public float speed; // movement speed of the fish
         public float moneyRate; // rate at which the fish will produce currency
+        public float price; // the currency needed to spawn the fish
     }
 }

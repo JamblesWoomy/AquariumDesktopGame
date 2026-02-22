@@ -26,3 +26,4 @@ MonoBehaviour:
   animation: {fileID: 9100000, guid: a76a9dbdad5082b469f70743bc8d7f0d, type: 2}
   speed: 2
   moneyRate: 8
+  price: 5
