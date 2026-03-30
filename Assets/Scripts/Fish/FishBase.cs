@@ -13,7 +13,8 @@ namespace JM.NPC.Fish
             BlueTang,
             Bitterling,
             Betta,
-            Discus
+            Discus,
+            FAFish
         };
 
         // Display Stats

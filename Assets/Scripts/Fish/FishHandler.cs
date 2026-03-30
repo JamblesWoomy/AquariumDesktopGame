@@ -15,6 +15,7 @@ namespace JM.NPC.Fish
         public string message;
         [SerializeField] public static TooltipManager _instance;
         private bool TooltipActive = false;
+        private int layerOrder = 4;
 
         public void SpawnFish(FishBase _fishToSpawn)
         {
@@ -48,6 +49,8 @@ namespace JM.NPC.Fish
             fishObject.GetComponent<FishBehaviour>().timer = fishType.moneyRate;
             fishObject.GetComponent<DraggableItem>().colliderBounds = GameObject.FindWithTag("DragBounds").GetComponent<BoxCollider2D>();
             fishObject.GetComponent<DraggableItem>().hasBounds = true;
+            fishObject.GetComponent<SpriteRenderer>().sortingOrder = layerOrder;
+            layerOrder++;
         }
 
         public void ToggleFishColliders()
@@ -69,7 +72,10 @@ namespace JM.NPC.Fish
                     else
                     {
                         fishArray[i].GetComponent<BoxCollider2D>().enabled = true;// fish can be clicked and put in front as usual in the game
-                        fishArray[i].GetComponent<SpriteRenderer>().sortingOrder = 4;
+                        for (int j = 4; j < fishArray.Count; j++)
+                        {
+                            fishArray[i].GetComponent<SpriteRenderer>().sortingOrder = j;
+                        }
                         fishArray[i].GetComponent<SpriteRenderer>().material = origMaterial;
                         fishHidden = false;
                     }

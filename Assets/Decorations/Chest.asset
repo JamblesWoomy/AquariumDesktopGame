@@ -16,4 +16,4 @@ MonoBehaviour:
   name: 0
   decorationPrefab: {fileID: 9030075692564031359, guid: 255bc2f4291531a42a8dd231eb8b268d, type: 3}
   sprite: {fileID: -6834524911116659543, guid: 9a42bb481d3f3fc4c8ed45cdf0ace420, type: 3}
-  price: 10
+  price: 20

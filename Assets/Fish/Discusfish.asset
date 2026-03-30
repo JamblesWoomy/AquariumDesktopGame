@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 5
   names:
-  - Goldie
-  - Bubbles
-  - Sparky
-  - Summer
-  - Cleo
-  - Carrot
-  - Pebbles
-  - Nami
+  - Jewel
+  - Mykolas
+  - Turquoise
+  - Diamond
+  - Mercury
+  - Love
+  - Aquamarine
+  - Scaly
   fishPrefab: {fileID: 5276371925367163238, guid: f2227b71bc8c7a447be3af3f7623083a, type: 3}
   animation: {fileID: 9100000, guid: 1f9df0f5520cadc46bcca517dd193ab7, type: 2}
   speed: 2

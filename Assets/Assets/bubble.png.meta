@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3b4c0371d627887428ab42d22d9d8e55
+guid: be06283756f2d3f4482993a403f2f437
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5049909087732015556
-    second: spr_fisheggnormal_0
+      213: -9136834448258697486
+    second: bubble_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spr_fisheggnormal_0
+      name: bubble_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 16
-        height: 16
+        width: 19
+        height: 19
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4c1a84a4f81e41640800000000000000
-      internalID: 5049909087732015556
+      spriteID: 2f6fcf37a71733180800000000000000
+      internalID: -9136834448258697486
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      spr_fisheggnormal_0: 5049909087732015556
+      bubble_0: -9136834448258697486
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
