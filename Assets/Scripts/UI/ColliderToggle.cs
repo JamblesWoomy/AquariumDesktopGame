@@ -10,7 +10,6 @@ public class ColliderToggle : MonoBehaviour
     {
         if (!EventSystem.current.IsPointerOverGameObject())
         {
-            Debug.Log("FEEEEEEE");
             fishHandlerObject.ToggleFishColliders();
         }
     }

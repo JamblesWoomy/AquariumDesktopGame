@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f4ada643dbdb3234ba6d6220bbdf91d1
+guid: b45e7699479465b43b4bbd7e3d73043f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -441473378386992353
-    second: UIWindow_0
+      213: -9072665346090457058
+    second: UIButtonDeco_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UIWindow_0
+      name: UIButtonDeco_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 87
-        height: 87
+        width: 29
+        height: 29
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f13a3772d429fd9f0800000000000000
-      internalID: -441473378386992353
+      spriteID: e182840dfea671280800000000000000
+      internalID: -9072665346090457058
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1380f1887f7f1d544be22a8696905270
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      UIWindow_0: -441473378386992353
+      UIButtonDeco_0: -9072665346090457058
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

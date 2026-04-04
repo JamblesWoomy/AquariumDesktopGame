@@ -65,17 +65,14 @@ namespace JM.NPC.Fish
                     if (fishArray[i].GetComponent<BoxCollider2D>().enabled != false)
                     {
                         fishArray[i].GetComponent<BoxCollider2D>().enabled = false;//fish is unclickable and hidden behind in the background 
-                        fishArray[i].GetComponent<SpriteRenderer>().sortingOrder = 0;
+                        fishArray[i].GetComponent<SpriteRenderer>().sortingOrder = (i+4);
                         fishArray[i].GetComponent<SpriteRenderer>().material = shadowMaterial;
                         fishHidden = true;
                     }
                     else
                     {
                         fishArray[i].GetComponent<BoxCollider2D>().enabled = true;// fish can be clicked and put in front as usual in the game
-                        for (int j = 4; j < fishArray.Count; j++)
-                        {
-                            fishArray[i].GetComponent<SpriteRenderer>().sortingOrder = j;
-                        }
+                        fishArray[i].GetComponent<SpriteRenderer>().sortingOrder = (i + 4);
                         fishArray[i].GetComponent<SpriteRenderer>().material = origMaterial;
                         fishHidden = false;
                     }

@@ -25,5 +25,5 @@ MonoBehaviour:
   fishPrefab: {fileID: 5276371925367163238, guid: f2227b71bc8c7a447be3af3f7623083a, type: 3}
   animation: {fileID: 9100000, guid: 82a44835b1268204daf1d13206aa1b9a, type: 2}
   speed: 2
-  moneyRate: 0
+  moneyRate: 8
   price: 10

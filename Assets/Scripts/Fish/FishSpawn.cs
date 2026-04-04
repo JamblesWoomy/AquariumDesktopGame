@@ -8,6 +8,8 @@ namespace JM.NPC.Fish
         public Button buttonToClick;
         public FishBase fishToSpawn;
         public FishHandler handlerObject;
+        public Sprite switchSprite;
+        private bool spriteSwapped;
 
         void Start()
         {
@@ -19,6 +21,16 @@ namespace JM.NPC.Fish
             Debug.Log("FishSpawn " + fishToSpawn);
             Debug.Log("FishSpawn " + handlerObject);
             handlerObject.SpawnFish(fishToSpawn);
+            if (spriteSwapped == false)
+            {
+                spriteSwapped = true;
+                SpriteSwap();
+            }
+        }
+
+        private void SpriteSwap()
+        {
+            this.GetComponent<Image>().sprite = switchSprite;
         }
     }
 }
