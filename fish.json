@@ -1,0 +1,49 @@
+{
+    "fishes": [
+        {
+            "fishName": "Sparky",
+            "fishType": {
+                "instanceID": 42952
+            }
+        },
+        {
+            "fishName": "Copper",
+            "fishType": {
+                "instanceID": 43038
+            }
+        },
+        {
+            "fishName": "Aurora",
+            "fishType": {
+                "instanceID": 42972
+            }
+        },
+        {
+            "fishName": "Peridot",
+            "fishType": {
+                "instanceID": 42978
+            }
+        },
+        {
+            "fishName": "Mykolas",
+            "fishType": {
+                "instanceID": 43016
+            }
+        },
+        {
+            "fishName": "Autumn",
+            "fishType": {
+                "instanceID": 43032
+            }
+        },
+        {
+            "fishName": "Aran",
+            "fishType": {
+                "instanceID": 42936
+            }
+        }
+    ],
+    "reference": {
+        "instanceID": 0
+    }
+}

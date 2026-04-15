@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using static JM.NPC.Fish.FishHandler;
 
 namespace JM.NPC.Fish
 {
@@ -8,6 +9,7 @@ namespace JM.NPC.Fish
     {
         public Transform fishHolder;
         public List<GameObject> fishArray;
+        public List<FishBase> fishArraySave;
         bool fishHidden = false;
         public Material origMaterial;
         public Material shadowMaterial;
@@ -17,17 +19,14 @@ namespace JM.NPC.Fish
         private bool TooltipActive = false;
         private int layerOrder = 4;
 
-        public void SpawnFish(FishBase _fishToSpawn)
+        public void SpawnFish(FishBase _fishToSpawn) // contains all game info for spawning fish
         {
             if (fishHidden == false && _fishToSpawn.price <= currencyHandler.shellsCurrency)
             {
                 Debug.Log("FishSpawn " + _fishToSpawn);
                 currencyHandler.shellsCurrency -= _fishToSpawn.price;
-                GameObject fishToSpawn = Instantiate(_fishToSpawn.fishPrefab, transform.position, Quaternion.identity, fishHolder);
-                Animator spriteCapsule1 = fishToSpawn.GetComponent<Animator>();
-                spriteCapsule1.runtimeAnimatorController = _fishToSpawn.animation;
-                SetFishInfo(_fishToSpawn, fishToSpawn);
-                fishArray.Add(fishToSpawn);
+                SpawnFishProcess(_fishToSpawn);
+                _fishToSpawn.fishName = _fishToSpawn.names[Random.Range(0, _fishToSpawn.names.Length)];
             } else {
                 if (_fishToSpawn.price >= currencyHandler.shellsCurrency)
                 {
@@ -41,9 +40,19 @@ namespace JM.NPC.Fish
             }
         }
 
+        public void SpawnFishProcess(FishBase fish) // contains all code for actually spawning fish
+        {
+            GameObject fishToSpawn = Instantiate(fish.fishPrefab, transform.position, Quaternion.identity, fishHolder);
+            Animator spriteCapsule1 = fishToSpawn.GetComponent<Animator>();
+            spriteCapsule1.runtimeAnimatorController = fish.animation;
+            SetFishInfo(fish, fishToSpawn);
+            fishArray.Add(fishToSpawn);
+            fishArraySave.Add(fish);
+        }
+
         public void SetFishInfo(FishBase fishType, GameObject fishObject)
         {
-            fishObject.GetComponent<FishBehaviour>().fishName = fishType.names[Random.Range(0, fishType.names.Length)];
+            fishObject.GetComponent<FishBehaviour>().fishName = fishType.fishName;
             fishObject.GetComponent<FishBehaviour>().fishSpeed = fishType.speed;
             fishObject.GetComponent<FishBehaviour>().fishType = fishType.type;
             fishObject.GetComponent<FishBehaviour>().timer = fishType.moneyRate;
@@ -78,6 +87,64 @@ namespace JM.NPC.Fish
                     }
                 }
             }
+        }
+
+        public void DestroyChildren()
+        {
+            while (transform.childCount > 0)
+            {
+                DestroyImmediate(transform.GetChild(0).gameObject);
+            }
+        }
+
+        public class FishContainer
+        {
+            public SerializableFish[] fishes;
+            public FishHandler reference;
+            public FishContainer(List<FishBase> fishArray)
+            {
+                if (fishArray != null)
+                {
+                    fishes = new SerializableFish[fishArray.Count];
+                    for (int i = 0; i < fishArray.Count; i++)
+                    {
+                        if (fishArray[i] != null)
+                            fishes[i] = new SerializableFish(fishArray[i]);
+                    }
+                }
+            }
+
+            public void CreateFish()
+            {
+                for (int i = 0; i < fishes.Length; i++)
+                {
+                    if (fishes[i] != null)
+                        reference.SpawnFishProcess(fishes[i].fishType);
+                }
+            }
+        }
+
+        public void SaveFish(string saveFilePath)
+        {
+            FishContainer fishContainer = new FishContainer(fishArraySave);
+            for (int i = 0; i < fishArray.Count; i++)
+            {
+                fishContainer.fishes[i].fishType = fishArraySave[i];
+            }
+            string json = JsonUtility.ToJson(fishContainer, true);
+            System.IO.File.WriteAllText(saveFilePath, json);
+            Debug.Log($"Fishies to {saveFilePath}");
+        }
+
+        public void LoadFish(string loadFilePath) 
+        {
+            DestroyChildren();
+            string json = System.IO.File.ReadAllText(loadFilePath);
+            FishContainer fishReferences = JsonUtility.FromJson<FishContainer>(json);
+            Debug.Log(fishReferences.fishes[0].fishName);
+            fishReferences.reference = this;
+            fishReferences.CreateFish();
+            Debug.Log($"Fishies to {loadFilePath}");
         }
     }
 }

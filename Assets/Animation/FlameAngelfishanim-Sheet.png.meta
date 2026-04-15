@@ -134,7 +134,7 @@ TextureImporter:
       name: FlameAngelfishanim-Sheet_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 32
         y: 0
         width: 32
         height: 23
@@ -156,7 +156,7 @@ TextureImporter:
       name: FlameAngelfishanim-Sheet_2
       rect:
         serializedVersion: 2
-        x: 96
+        x: 64
         y: 0
         width: 32
         height: 23
@@ -178,7 +178,7 @@ TextureImporter:
       name: FlameAngelfishanim-Sheet_3
       rect:
         serializedVersion: 2
-        x: 128
+        x: 96
         y: 0
         width: 32
         height: 23
@@ -200,7 +200,7 @@ TextureImporter:
       name: FlameAngelfishanim-Sheet_4
       rect:
         serializedVersion: 2
-        x: 32
+        x: 128
         y: 0
         width: 32
         height: 23
@@ -258,8 +258,8 @@ TextureImporter:
       FlameAngelfishanim-Sheet_1: -5586524194232843028
       FlameAngelfishanim-Sheet_2: 7040422201823375752
       FlameAngelfishanim-Sheet_3: -2272499669143348641
-      FlameAngelfishanim-Sheet_4: -726547538
       FlameAngelfishanim-Sheet_5: 475553951
+      FlameAngelfishanim-Sheet_9: -726547538
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
