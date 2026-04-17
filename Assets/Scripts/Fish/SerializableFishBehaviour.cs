@@ -10,7 +10,6 @@ namespace JM.NPC.Fish
 
         public SerializableFish(FishBase fish)
         {
-            fishName = fish.fishName;
         }
     }
 }

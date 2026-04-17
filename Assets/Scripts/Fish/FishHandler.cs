@@ -25,8 +25,8 @@ namespace JM.NPC.Fish
             {
                 Debug.Log("FishSpawn " + _fishToSpawn);
                 currencyHandler.shellsCurrency -= _fishToSpawn.price;
-                SpawnFishProcess(_fishToSpawn);
                 _fishToSpawn.fishName = _fishToSpawn.names[Random.Range(0, _fishToSpawn.names.Length)];
+                SpawnFishProcess(_fishToSpawn);
             } else {
                 if (_fishToSpawn.price >= currencyHandler.shellsCurrency)
                 {
@@ -52,7 +52,7 @@ namespace JM.NPC.Fish
 
         public void SetFishInfo(FishBase fishType, GameObject fishObject)
         {
-            fishObject.GetComponent<FishBehaviour>().fishName = fishType.fishName;
+            fishObject.name = fishType.fishName;
             fishObject.GetComponent<FishBehaviour>().fishSpeed = fishType.speed;
             fishObject.GetComponent<FishBehaviour>().fishType = fishType.type;
             fishObject.GetComponent<FishBehaviour>().timer = fishType.moneyRate;
@@ -89,27 +89,19 @@ namespace JM.NPC.Fish
             }
         }
 
-        public void DestroyChildren()
-        {
-            while (transform.childCount > 0)
-            {
-                DestroyImmediate(transform.GetChild(0).gameObject);
-            }
-        }
-
         public class FishContainer
         {
             public SerializableFish[] fishes;
             public FishHandler reference;
-            public FishContainer(List<FishBase> fishArray)
+            public FishContainer(List<FishBase> fishArraySave)
             {
-                if (fishArray != null)
+                if (fishArraySave != null)
                 {
-                    fishes = new SerializableFish[fishArray.Count];
-                    for (int i = 0; i < fishArray.Count; i++)
+                    fishes = new SerializableFish[fishArraySave.Count];
+                    for (int i = 0; i < fishArraySave.Count; i++)
                     {
-                        if (fishArray[i] != null)
-                            fishes[i] = new SerializableFish(fishArray[i]);
+                        if (fishArraySave[i] != null)
+                            fishes[i] = new SerializableFish(fishArraySave[i]);
                     }
                 }
             }
@@ -118,8 +110,14 @@ namespace JM.NPC.Fish
             {
                 for (int i = 0; i < fishes.Length; i++)
                 {
-                    if (fishes[i] != null)
-                        reference.SpawnFishProcess(fishes[i].fishType);
+                    if (fishes[i].fishType == null)
+                    {
+                        Debug.Log("FUJDIUOHFRIYHGBWEIULHFIUHJFIWYHEBFIWUN");
+                    } else
+                    {
+                        if (fishes[i] != null)
+                            reference.SpawnFishProcess(fishes[i].fishType);
+                    }                        
                 }
             }
         }
@@ -129,8 +127,11 @@ namespace JM.NPC.Fish
             FishContainer fishContainer = new FishContainer(fishArraySave);
             for (int i = 0; i < fishArray.Count; i++)
             {
+                Debug.Log(fishArraySave[i].fishName);
                 fishContainer.fishes[i].fishType = fishArraySave[i];
+                fishContainer.fishes[i].fishName = fishArraySave[i].fishName;
             }
+            fishContainer.reference = this;
             string json = JsonUtility.ToJson(fishContainer, true);
             System.IO.File.WriteAllText(saveFilePath, json);
             Debug.Log($"Fishies to {saveFilePath}");
@@ -138,10 +139,18 @@ namespace JM.NPC.Fish
 
         public void LoadFish(string loadFilePath) 
         {
-            DestroyChildren();
+            while (transform.childCount > 0)
+            {
+                DestroyImmediate(transform.GetChild(0).gameObject);
+            }
+            fishArray.Clear();
+            fishArraySave.Clear();
             string json = System.IO.File.ReadAllText(loadFilePath);
             FishContainer fishReferences = JsonUtility.FromJson<FishContainer>(json);
-            Debug.Log(fishReferences.fishes[0].fishName);
+            for (int i = 0; i < fishReferences.fishes.Length; i++)
+            {
+                Debug.Log(fishReferences.fishes[i].fishName);
+            }
             fishReferences.reference = this;
             fishReferences.CreateFish();
             Debug.Log($"Fishies to {loadFilePath}");

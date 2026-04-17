@@ -1,49 +1,37 @@
 {
     "fishes": [
         {
-            "fishName": "Sparky",
+            "fishName": "",
             "fishType": {
-                "instanceID": 42952
+                "instanceID": 7066
             }
         },
         {
-            "fishName": "Copper",
+            "fishName": "",
             "fishType": {
-                "instanceID": 43038
+                "instanceID": 7060
             }
         },
         {
-            "fishName": "Aurora",
+            "fishName": "Violet",
             "fishType": {
-                "instanceID": 42972
+                "instanceID": 7054
             }
         },
         {
-            "fishName": "Peridot",
+            "fishName": "Apollo",
             "fishType": {
-                "instanceID": 42978
+                "instanceID": 7064
             }
         },
         {
-            "fishName": "Mykolas",
+            "fishName": "Love",
             "fishType": {
-                "instanceID": 43016
-            }
-        },
-        {
-            "fishName": "Autumn",
-            "fishType": {
-                "instanceID": 43032
-            }
-        },
-        {
-            "fishName": "Aran",
-            "fishType": {
-                "instanceID": 42936
+                "instanceID": 7062
             }
         }
     ],
     "reference": {
-        "instanceID": 0
+        "instanceID": 7508
     }
 }

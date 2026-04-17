@@ -12,7 +12,6 @@ namespace JM.NPC.Fish
 
         //Fish Stats
         public float fishSpeed;
-        public string fishName;
         public float timer;
         public FishBase.fishType fishType; // The type of fish, determines what object it will be
 
@@ -28,7 +27,6 @@ namespace JM.NPC.Fish
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
-            this.name = fishName;
             fishParent = GameObject.FindWithTag("FishParent").transform;
             pointSource = Instantiate(pointSource, this.transform.position, Quaternion.identity, fishParent);
             colliderSource = GameObject.FindWithTag("Collider");
