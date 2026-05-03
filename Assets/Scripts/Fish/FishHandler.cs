@@ -15,28 +15,39 @@ namespace JM.NPC.Fish
         public Material shadowMaterial;
         public CurrencyHandler currencyHandler;
         public string message;
+        public bool successfulSpawn;
         [SerializeField] public static TooltipManager _instance;
         private bool TooltipActive = false;
-        private int layerOrder = 4;
+        private int layerOrder = 44;
+        public int fishCount = 0;
 
         public void SpawnFish(FishBase _fishToSpawn) // contains all game info for spawning fish
         {
+            successfulSpawn = false;
             if (fishHidden == false && _fishToSpawn.price <= currencyHandler.shellsCurrency)
             {
                 Debug.Log("FishSpawn " + _fishToSpawn);
                 currencyHandler.shellsCurrency -= _fishToSpawn.price;
                 _fishToSpawn.fishName = _fishToSpawn.names[Random.Range(0, _fishToSpawn.names.Length)];
                 SpawnFishProcess(_fishToSpawn);
+                message = _fishToSpawn.fishName + " has been added to the aquarium!";
+                TooltipManager._instance.SetAndShowToolTip(message);
+                successfulSpawn = true;
             } else {
                 if (_fishToSpawn.price >= currencyHandler.shellsCurrency)
                 {
+                    Debug.Log("1");
                     message = "Not enough Shells!";
+                    TooltipManager._instance.SetAndShowToolTip(message);
+                    _fishToSpawn = null;
                 }
                 if (fishHidden == true)
                 {
+                    Debug.Log("2");
                     message = "Fish cannot be spawned in Hidden Mode.";
+                    TooltipManager._instance.SetAndShowToolTip(message);
+                    _fishToSpawn = null;
                 }
-                TooltipManager._instance.SetAndShowToolTip(message);
             }
         }
 
@@ -48,18 +59,49 @@ namespace JM.NPC.Fish
             SetFishInfo(fish, fishToSpawn);
             fishArray.Add(fishToSpawn);
             fishArraySave.Add(fish);
+            fishCount++;
         }
-
+       
         public void SetFishInfo(FishBase fishType, GameObject fishObject)
         {
             fishObject.name = fishType.fishName;
+            fishObject.GetComponent<FishBehaviour>().name = fishType.fishName;
             fishObject.GetComponent<FishBehaviour>().fishSpeed = fishType.speed;
             fishObject.GetComponent<FishBehaviour>().fishType = fishType.type;
             fishObject.GetComponent<FishBehaviour>().timer = fishType.moneyRate;
+            fishObject.GetComponent<FishBehaviour>().id = fishCount;
             fishObject.GetComponent<DraggableItem>().colliderBounds = GameObject.FindWithTag("DragBounds").GetComponent<BoxCollider2D>();
             fishObject.GetComponent<DraggableItem>().hasBounds = true;
             fishObject.GetComponent<SpriteRenderer>().sortingOrder = layerOrder;
-            layerOrder++;
+            layerOrder--;
+            if (layerOrder < 4)
+            {
+                layerOrder = 44;
+            }
+        }
+
+        public void SellFish(int fishID)
+        {
+            if (fishID > fishArraySave.Count - 1)
+            {
+                Debug.Log(fishID);
+                fishID--;
+            }
+            fishCount--;
+            Debug.Log("Sellem");
+            currencyHandler.shellsCurrency += (fishArraySave[fishID].price);
+            Destroy(fishArray[fishID]);
+            fishArray.RemoveAt(fishID);
+            fishArraySave.RemoveAt(fishID);
+            ResetFishID();
+        }
+
+        public void ResetFishID()
+        {
+            for (int i = 0; i < fishArray.Count; i++)
+            {
+                fishArray[i].GetComponent<FishBehaviour>().id = i;
+            }
         }
 
         public void ToggleFishColliders()

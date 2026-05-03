@@ -14,10 +14,6 @@ public class DraggableItem : MonoBehaviour
     private Vector2 pos;
     public ObjectGravity gravityScript;
 
-    private void OnMouseEnter()
-    {
-        Debug.Log("Object detected.");
-    }
     private void OnMouseDown()
     {
         if (!EventSystem.current.IsPointerOverGameObject())
@@ -30,8 +26,6 @@ public class DraggableItem : MonoBehaviour
             {
                 gravityScript.isDragging = true;
             }
-
-            Debug.Log("SHNANSH");
         }
     }
 

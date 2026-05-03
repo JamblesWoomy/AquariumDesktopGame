@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.EventSystems;
 
 namespace JM.NPC.Fish
 {
@@ -11,8 +12,11 @@ namespace JM.NPC.Fish
         [SerializeField] GameObject pointSource;
 
         //Fish Stats
+        public int id;
         public float fishSpeed;
         public float timer;
+        public string name;
+        public Tooltip toolRef;
         public FishBase.fishType fishType; // The type of fish, determines what object it will be
 
 
@@ -20,6 +24,7 @@ namespace JM.NPC.Fish
         private Transform fishParent;
         private GameObject colliderSource;
         private CurrencyHandler currencyAdd;
+        private FishHandler parentObject;
         private Vector2 wayPoint;
         private SpriteRenderer spriteCapsule;
         private bool spriteFlipped;
@@ -31,14 +36,20 @@ namespace JM.NPC.Fish
             pointSource = Instantiate(pointSource, this.transform.position, Quaternion.identity, fishParent);
             colliderSource = GameObject.FindWithTag("Collider");
             currencyAdd = GameObject.FindWithTag("CurrencyHolder").GetComponent<CurrencyHandler>();
+            parentObject = GameObject.FindWithTag("FishParent").GetComponent<FishHandler>();
             movementBounds = colliderSource.GetComponent<CapsuleCollider2D>();
             spriteCapsule = this.GetComponent<SpriteRenderer>();
+            this.toolRef.message = name;
             StartCoroutine(fishMovement());
         }
 
-        private void OnMouseUp()
+        public void OnMouseDown()
         {
-            Debug.Log("Fish Clicked");
+            if (Input.GetKey("left shift"))
+            {
+                Destroy(pointSource);
+                parentObject.SellFish(id);
+            }
         }
 
         private IEnumerator fishMovement()

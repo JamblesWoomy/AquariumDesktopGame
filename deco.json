@@ -1,26 +1,7 @@
 {
-    "decorations": [
-        {
-            "decorationType": {
-                "instanceID": 7052
-            },
-            "coordinates": {
-                "x": 0.3250000476837158,
-                "y": -0.4096858501434326
-            }
-        },
-        {
-            "decorationType": {
-                "instanceID": 7050
-            },
-            "coordinates": {
-                "x": -0.3250000476837158,
-                "y": -0.3042144775390625
-            }
-        }
-    ],
+    "decorations": [],
     "reference": {
         "instanceID": 0
     },
-    "referenceCurrency": 928.0
+    "referenceCurrency": 964.0
 }

@@ -18,12 +18,10 @@ namespace JM.NPC.Fish
 
         private void SpawnFish()
         {
-            Debug.Log("FishSpawn " + fishToSpawn);
-            Debug.Log("FishSpawn " + handlerObject);
             handlerObject.SpawnFish(fishToSpawn);
-            if (spriteSwapped == false)
+            Debug.Log(handlerObject.successfulSpawn);
+            if (handlerObject.successfulSpawn == true)
             {
-                spriteSwapped = true;
                 SpriteSwap();
             }
         }

@@ -1,37 +1,31 @@
 {
     "fishes": [
         {
-            "fishName": "",
+            "fishName": "Carrot",
             "fishType": {
                 "instanceID": 7066
             }
         },
         {
-            "fishName": "",
+            "fishName": "Jasper",
             "fishType": {
                 "instanceID": 7060
             }
         },
         {
-            "fishName": "Violet",
+            "fishName": "Sapphire",
             "fishType": {
-                "instanceID": 7054
+                "instanceID": 7058
             }
         },
         {
-            "fishName": "Apollo",
+            "fishName": "Sprig",
             "fishType": {
-                "instanceID": 7064
-            }
-        },
-        {
-            "fishName": "Love",
-            "fishType": {
-                "instanceID": 7062
+                "instanceID": 7056
             }
         }
     ],
     "reference": {
-        "instanceID": 7508
+        "instanceID": 7510
     }
 }
