@@ -189,6 +189,7 @@ namespace JM.NPC.Fish
             fishArraySave.Clear();
             string json = System.IO.File.ReadAllText(loadFilePath);
             FishContainer fishReferences = JsonUtility.FromJson<FishContainer>(json);
+            fishCount = 0;
             for (int i = 0; i < fishReferences.fishes.Length; i++)
             {
                 Debug.Log(fishReferences.fishes[i].fishName);

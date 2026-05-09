@@ -1,31 +1,25 @@
 {
     "fishes": [
         {
-            "fishName": "Carrot",
+            "fishName": "Cleo",
             "fishType": {
-                "instanceID": 7066
+                "instanceID": 42956
             }
         },
         {
-            "fishName": "Jasper",
+            "fishName": "Mango",
             "fishType": {
-                "instanceID": 7060
+                "instanceID": 43042
             }
         },
         {
-            "fishName": "Sapphire",
+            "fishName": "Dory",
             "fishType": {
-                "instanceID": 7058
-            }
-        },
-        {
-            "fishName": "Sprig",
-            "fishType": {
-                "instanceID": 7056
+                "instanceID": 42976
             }
         }
     ],
     "reference": {
-        "instanceID": 7510
+        "instanceID": 43198
     }
 }

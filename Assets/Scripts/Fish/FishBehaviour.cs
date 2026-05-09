@@ -28,12 +28,13 @@ namespace JM.NPC.Fish
         private Vector2 wayPoint;
         private SpriteRenderer spriteCapsule;
         private bool spriteFlipped;
+        private GameObject pointSourceBackup;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             fishParent = GameObject.FindWithTag("FishParent").transform;
-            pointSource = Instantiate(pointSource, this.transform.position, Quaternion.identity, fishParent);
+            pointSourceBackup = Instantiate(pointSource, this.transform.position, Quaternion.identity, fishParent);
             colliderSource = GameObject.FindWithTag("Collider");
             currencyAdd = GameObject.FindWithTag("CurrencyHolder").GetComponent<CurrencyHandler>();
             parentObject = GameObject.FindWithTag("FishParent").GetComponent<FishHandler>();
@@ -47,7 +48,7 @@ namespace JM.NPC.Fish
         {
             if (Input.GetKey("left shift"))
             {
-                Destroy(pointSource);
+                Destroy(pointSourceBackup);
                 parentObject.SellFish(id);
             }
         }
@@ -56,16 +57,23 @@ namespace JM.NPC.Fish
         {
             while (true)
             {
-                timer -= Time.deltaTime;
-                transform.position = Vector3.SmoothDamp(transform.position, pointSource.transform.position, ref velocity, fishSpeed);// Move to target
-                if (Vector2.Distance(transform.position, pointSource.transform.position) < range) // Change target on reaching target
+                if (pointSourceBackup == null)
+                {
+                    Debug.Log("AIWHDIAWGHEDUIAEYGA");
+                    pointSourceBackup = Instantiate(pointSource, this.transform.position, Quaternion.identity, fishParent);
+                } else
+                {
+                    timer -= Time.deltaTime;
+                    transform.position = Vector3.SmoothDamp(transform.position, pointSourceBackup.transform.position, ref velocity, fishSpeed);// Move to target
+                }                
+                if (Vector2.Distance(transform.position, pointSourceBackup.transform.position) < range) // Change target on reaching target
                 {
                     SetNewDestination();
                 }
-                if (pointSource.transform.position.x < movementBounds.bounds.min.x
-                    || pointSource.transform.position.x > movementBounds.bounds.max.x
-                    || pointSource.transform.position.y < movementBounds.bounds.min.y
-                    || pointSource.transform.position.y > movementBounds.bounds.max.y)// Failsafe to prevent fish from moving outside of the fishbowl
+                if (pointSourceBackup.transform.position.x < movementBounds.bounds.min.x
+                    || pointSourceBackup.transform.position.x > movementBounds.bounds.max.x
+                    || pointSourceBackup.transform.position.y < movementBounds.bounds.min.y
+                    || pointSourceBackup.transform.position.y > movementBounds.bounds.max.y)// Failsafe to prevent fish from moving outside of the fishbowl
                 {
                     SetNewDestination();
                 }
@@ -80,8 +88,8 @@ namespace JM.NPC.Fish
 
         void SetNewDestination()
         {
-            pointSource.transform.position = new Vector2(Random.Range(movementBounds.bounds.min.x, movementBounds.bounds.max.x), Random.Range(movementBounds.bounds.min.y, movementBounds.bounds.max.y));
-            if (this.transform.position.x > pointSource.transform.position.x && spriteFlipped == false)
+            pointSourceBackup.transform.position = new Vector2(Random.Range(movementBounds.bounds.min.x, movementBounds.bounds.max.x), Random.Range(movementBounds.bounds.min.y, movementBounds.bounds.max.y));
+            if (this.transform.position.x > pointSourceBackup.transform.position.x && spriteFlipped == false)
             {
                 spriteCapsule.flipX = true;
             }
