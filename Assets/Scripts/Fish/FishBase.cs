@@ -14,7 +14,8 @@ namespace JM.NPC.Fish
             Bitterling,
             Betta,
             Discus,
-            FAFish
+            FAFish,
+            Gramma
         };
 
         // Display Stats

@@ -24,7 +24,7 @@ namespace JM.NPC.Decoration
             }
             else
             {
-                message = "Not enough Shells!";
+                message = "Not enough Eggs!";
                 TooltipManager._instance.SetAndShowToolTip(message);
             }
         }

@@ -22,8 +22,9 @@ MonoBehaviour:
   - Carrot
   - Pebbles
   - Nami
+  fishName: Summer
   fishPrefab: {fileID: 5276371925367163238, guid: f2227b71bc8c7a447be3af3f7623083a, type: 3}
   animation: {fileID: 9100000, guid: a76a9dbdad5082b469f70743bc8d7f0d, type: 2}
   speed: 2
   moneyRate: 8
-  price: 5
+  price: 4

@@ -37,7 +37,7 @@ namespace JM.NPC.Fish
                 if (_fishToSpawn.price >= currencyHandler.shellsCurrency)
                 {
                     Debug.Log("1");
-                    message = "Not enough Shells!";
+                    message = "Not enough Eggs!";
                     TooltipManager._instance.SetAndShowToolTip(message);
                     _fishToSpawn = null;
                 }

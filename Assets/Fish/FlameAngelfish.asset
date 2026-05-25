@@ -22,8 +22,9 @@ MonoBehaviour:
   - Baku
   - Citrine
   - Charlie
+  fishName: 
   fishPrefab: {fileID: 5276371925367163238, guid: f2227b71bc8c7a447be3af3f7623083a, type: 3}
   animation: {fileID: 9100000, guid: 41312b57d44534648a6f2212fe1aa029, type: 2}
   speed: 2
   moneyRate: 8
-  price: 10
+  price: 20
