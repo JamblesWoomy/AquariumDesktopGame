@@ -6218,7 +6218,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.16, y: -0.53}
+  m_AnchoredPosition: {x: 0.31, y: -0.54}
   m_SizeDelta: {x: 0.19, y: 0.19}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1885790298
@@ -6276,13 +6276,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.19, y: 0.19}
-    newSize: {x: 0.29, y: 0.29}
+    oldSize: {x: 0.18, y: 0.18}
+    newSize: {x: 0.4, y: 0.4}
     adaptiveTilingThreshold: 0.5
     drawMode: 1
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.3, y: 0.3}
+  m_Size: {x: 0.4, y: 0.4}
   m_EdgeRadius: 0
 --- !u!114 &1885790300
 MonoBehaviour:
@@ -6372,12 +6372,12 @@ SpriteRenderer:
   m_SortingLayerID: 2016787439
   m_SortingLayer: -1
   m_SortingOrder: 12
-  m_Sprite: {fileID: 4701836122413083089, guid: a6115f587c18a7a46a0f997a7bd1a093, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a6115f587c18a7a46a0f997a7bd1a093, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 0.29, y: 0.29}
+  m_Size: {x: 0.4, y: 0.4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -6822,7 +6822,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.16, y: -0.53}
+  m_AnchoredPosition: {x: -0.11, y: -0.54}
   m_SizeDelta: {x: 0.19, y: 0.19}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!61 &2088334595
@@ -6863,13 +6863,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.19, y: 0.19}
-    newSize: {x: 0.29, y: 0.29}
+    oldSize: {x: 0.18, y: 0.18}
+    newSize: {x: 0.4, y: 0.4}
     adaptiveTilingThreshold: 0.5
     drawMode: 1
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.3, y: 0.3}
+  m_Size: {x: 0.4, y: 0.4}
   m_EdgeRadius: 0
 --- !u!114 &2088334597
 MonoBehaviour:
@@ -6959,12 +6959,12 @@ SpriteRenderer:
   m_SortingLayerID: 2016787439
   m_SortingLayer: -1
   m_SortingOrder: 12
-  m_Sprite: {fileID: 4701836122413083089, guid: a6115f587c18a7a46a0f997a7bd1a093, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7468c958cc1efd449865f2ae43c4ccfc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 0.29, y: 0.29}
+  m_Size: {x: 0.4, y: 0.4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
