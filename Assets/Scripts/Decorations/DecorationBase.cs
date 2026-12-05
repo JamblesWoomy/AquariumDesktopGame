@@ -16,7 +16,8 @@ namespace JM.NPC.Decoration
         {
             [Header("Medium Decoration")]
             Chest,
-            Conch
+            Conch,
+            Umbrella
 
             //[Header("Large Decoration")]
 

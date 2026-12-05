@@ -15,7 +15,8 @@ namespace JM.NPC.Fish
             Betta,
             Discus,
             FAFish,
-            Gramma
+            Gramma,
+            Puffer
         };
 
         // Display Stats
